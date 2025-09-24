@@ -1,0 +1,121 @@
+:root { 
+  --bg: #f3e8ff;      /* mauve pâle */
+  --text: #2d1b3c;
+  --accent: #d9c2f2;
+  --dark-bg: #1e102a;
+  --dark-text: #f0eaff;
+  --dark-accent: #a07dc0;
+  --transition: 0.3s ease;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);   /* arrière-plan mauve pâle */
+  color: var(--text);
+  transition: background var(--transition), color var(--transition);
+  line-height: 1.6;
+}
+
+header, footer {
+  background: var(--accent);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0 0 15px 15px;
+}
+
+.logo {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  transition: background-color var(--transition);
+}
+
+nav a:hover,
+nav a.active {
+  background-color: var(--dark-accent);
+  color: var(--dark-text);
+}
+
+button#darkModeToggle {
+  font-size: 1.2rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+button#darkModeToggle:hover {
+  color: var(--dark-accent);
+}
+
+main {
+  padding: 3rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero, .gallery {
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+/* Dark mode styles */
+body.dark {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+body.dark header, body.dark footer {
+  background: var(--dark-accent);
+}
+
+body.dark nav a {
+  color: var(--dark-text);
+}
+
+body.dark nav a:hover,
+body.dark nav a.active {
+  background-color: var(--accent);
+  color: var(--text);
+}
+
+body.dark button#darkModeToggle {
+  color: var(--dark-text);
+}
